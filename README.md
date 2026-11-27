@@ -54,12 +54,3 @@ src/test/java/ma/enset/nn       # 22 tests JUnit 5
 docs/                           # diagrammes + rapport PDF
 ```
 
-## Exécution
-
-```bash
-mvn clean test          # compilation avec tissage AspectJ + 22 tests JUnit
-mvn exec:java           # démonstration (Main)
-```
-
-Comptes de démonstration : `admin / admin123` (ADMIN, USER) et `user / user123` (USER).
-
