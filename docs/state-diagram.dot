@@ -1,0 +1,5 @@
+digraph S { rankdir=LR; fontname="Helvetica"; node [shape=box, style="rounded,filled", fillcolor="#EEF3FB", fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=10];
+ start [shape=point, width=0.15, fillcolor=black];
+ C [label="CONSTRUCTION\n(addLayer autorisé)"]; T [label="TRAINING\n(aucune opération)"]; D [label="TRAINED\n(predict autorisé)"];
+ start -> C; C -> T [label="train() / fit()"]; T -> D [label="fin de l'apprentissage"]; D -> T [label="train() / fit()\n(ré-entraînement)"]; T -> C [label="erreur", style=dashed];
+}

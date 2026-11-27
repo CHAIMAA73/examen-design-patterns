@@ -1,0 +1,98 @@
+digraph UML {
+graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, pad=0.3];
+node [shape=plaintext, fontname="Helvetica", fontsize=10];
+edge [fontname="Helvetica", fontsize=9];
+subgraph cluster_0 { label="Observer"; style="rounded,dashed"; color="#888888"; fontcolor="#333333";
+"NetworkSubject" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#E8F1FB"><font point-size="9">«interface»</font><br/><i><b>NetworkSubject</b></i></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+addObserver(o)<br/>+removeObserver(o)<br/>+notifyObservers(e)</td></tr></table>>];
+"NetworkObserver" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#E8F1FB"><font point-size="9">«interface»</font><br/><i><b>NetworkObserver</b></i></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+update(e : NetworkEvent)</td></tr></table>>];
+"Dashboard" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>Dashboard</b></td></tr><tr><td align="left" balign="left">-currentState<br/>-bestLoss</td></tr><tr><td align="left" balign="left">+update(e)<br/>+printSummary()</td></tr></table>>];
+"TrainingStatistics" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>TrainingStatistics</b></td></tr><tr><td align="left" balign="left">-lossHistory</td></tr><tr><td align="left" balign="left">+update(e)</td></tr></table>>];
+"NetworkEvent" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>NetworkEvent</b></td></tr><tr><td align="left" balign="left">-type : EventType<br/>-oldState, newState<br/>-epoch, loss</td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+}
+subgraph cluster_1 { label="State"; style="rounded,dashed"; color="#888888"; fontcolor="#333333";
+"NetworkState" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#E8F1FB"><font point-size="9">«interface»</font><br/><i><b>NetworkState</b></i></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+addLayer(nn, l)<br/>+train(nn, X, Y, cfg)<br/>+predict(nn, in) : double[]</td></tr></table>>];
+"AbstractNetworkState" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#F3EEFB"><font point-size="9">«abstract»</font><br/><i><b>AbstractNetworkState</b></i></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">#runTrainingCycle(...)</td></tr></table>>];
+"ConstructionState" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>ConstructionState</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+addLayer(...)<br/>+train(...)</td></tr></table>>];
+"TrainingState" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>TrainingState</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"TrainedState" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>TrainedState</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+train(...)<br/>+predict(...)</td></tr></table>>];
+}
+subgraph cluster_2 { label="Decorator + Template Method"; style="rounded,dashed"; color="#888888"; fontcolor="#333333";
+"Layer" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#E8F1FB"><font point-size="9">«interface»</font><br/><i><b>Layer</b></i></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+forward(in : double[]) : double[]<br/>+getNeurons() : List&lt;Neuron&gt;<br/>+getType() : LayerType<br/>+setTrainingMode(b)</td></tr></table>>];
+"AbstractLayer" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#F3EEFB"><font point-size="9">«abstract»</font><br/><i><b>AbstractLayer</b></i></td></tr><tr><td align="left" balign="left">#neurons : List&lt;Neuron&gt;</td></tr><tr><td align="left" balign="left">+forward(in) {final}<br/>#compute(in) {abstract}</td></tr></table>>];
+"InputLayer" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>InputLayer</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"HiddenLayer" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>HiddenLayer</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"OutputLayer" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>OutputLayer</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"LayerDecorator" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#F3EEFB"><font point-size="9">«abstract»</font><br/><i><b>LayerDecorator</b></i></td></tr><tr><td align="left" balign="left">#wrapped : Layer</td></tr><tr><td align="left" balign="left">+forward(in)</td></tr></table>>];
+"DropoutDecorator" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>DropoutDecorator</b></td></tr><tr><td align="left" balign="left">-rate</td></tr><tr><td align="left" balign="left">+forward(in)</td></tr></table>>];
+"ClippingDecorator" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>ClippingDecorator</b></td></tr><tr><td align="left" balign="left">-min, max</td></tr><tr><td align="left" balign="left">+forward(in)</td></tr></table>>];
+"StatisticsDecorator" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>StatisticsDecorator</b></td></tr><tr><td align="left" balign="left">-calls, mean</td></tr><tr><td align="left" balign="left">+forward(in)<br/>+report()</td></tr></table>>];
+}
+subgraph cluster_3 { label="Strategy + Adapter + Factory"; style="rounded,dashed"; color="#888888"; fontcolor="#333333";
+"ActivationFunction" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#E8F1FB"><font point-size="9">«interface»</font><br/><i><b>ActivationFunction</b></i></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+activate(x) : double<br/>+derivative(x) : double<br/>+activate(v : double[]) : double[]</td></tr></table>>];
+"Sigmoid" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>Sigmoid</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"Identity" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>Identity</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"SoftMax" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>SoftMax</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"ReLU" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>ReLU</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"Tanh" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>Tanh</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"LegacyActivationAdapter" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>LegacyActivationAdapter</b></td></tr><tr><td align="left" balign="left">-adaptee : OldActivationFunction</td></tr><tr><td align="left" balign="left">+activate(x)<br/>+derivative(x)</td></tr></table>>];
+"OldActivationFunction" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#E8F1FB"><font point-size="9">«interface»</font><br/><i><b>OldActivationFunction</b></i></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+compute(v : float) : float<br/>+label()</td></tr></table>>];
+"OldStepFunction" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>OldStepFunction</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+compute(v)</td></tr></table>>];
+"ActivationFunctionFactory" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>ActivationFunctionFactory</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+create(name) : ActivationFunction<br/>+register(name, supplier)</td></tr></table>>];
+}
+subgraph cluster_4 { label="Memento"; style="rounded,dashed"; color="#888888"; fontcolor="#333333";
+"NetworkMemento" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>NetworkMemento</b></td></tr><tr><td align="left" balign="left">-weights : double[]<br/>-biases : double[]<br/>-loss</td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"ModelCheckpoint" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>ModelCheckpoint</b></td></tr><tr><td align="left" balign="left">-history<br/>-best</td></tr><tr><td align="left" balign="left">+save(m)<br/>+getBest()</td></tr></table>>];
+}
+subgraph cluster_5 { label="Aspects (AOP) + Singleton"; style="rounded,dashed"; color="#888888"; fontcolor="#333333";
+"LoggingAspect" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FDECEA"><font point-size="9">«aspect»</font><br/><b>LoggingAspect</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">@Around execution(* ma.enset.nn..*(..))</td></tr></table>>];
+"SecurityAspect" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FDECEA"><font point-size="9">«aspect»</font><br/><b>SecurityAspect</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">@Before @annotation(Secured)</td></tr></table>>];
+"Secured" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFF6DD"><font point-size="9">«annotation»</font><br/><b>Secured</b></td></tr><tr><td align="left" balign="left">value : String[]</td></tr><tr><td align="left" balign="left"> </td></tr></table>>];
+"SecurityContext" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFF6DD"><font point-size="9">«singleton»</font><br/><b>SecurityContext</b></td></tr><tr><td align="left" balign="left">-instance<br/>-currentUser : User</td></tr><tr><td align="left" balign="left">+getInstance()<br/>+login(u, p)<br/>+logout()</td></tr></table>>];
+}
+"NeuralNetwork" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>NeuralNetwork</b></td></tr><tr><td align="left" balign="left">-name : String<br/>-layers : List&lt;Layer&gt;<br/>-state : NetworkState<br/>-observers : List&lt;NetworkObserver&gt;</td></tr><tr><td align="left" balign="left">+addLayer(l : Layer)<br/>+train(X, Y, cfg)<br/>+fit(X, Y)<br/>+predict(in : double[]) : double[]<br/>+decorateLayer(i, deco)<br/>+changeState(s : NetworkState)<br/>+save() : NetworkMemento<br/>+restore(m : NetworkMemento)</td></tr></table>>];
+"Neuron" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>Neuron</b></td></tr><tr><td align="left" balign="left">-bias : double<br/>-sum, output, delta<br/>-activation : ActivationFunction</td></tr><tr><td align="left" balign="left">+computeSum(in) : double<br/>+activate() : double<br/>+setActivationFunction(f)</td></tr></table>>];
+"Connection" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>Connection</b></td></tr><tr><td align="left" balign="left">-weight : double [0,1]<br/>-source : Neuron<br/>-destination : Neuron</td></tr><tr><td align="left" balign="left">+adjustWeight(d)</td></tr></table>>];
+"NeuralNetworkBuilder" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFFFFF"><b>NeuralNetworkBuilder</b></td></tr><tr><td align="left" balign="left"> </td></tr><tr><td align="left" balign="left">+inputLayer(n)<br/>+hiddenLayer(n, f)<br/>+outputLayer(n, f)<br/>+decorate(i, d)<br/>+build() : NeuralNetwork</td></tr></table>>];
+"NeuralNetwork" -> "NetworkSubject" [arrowhead=empty, style=dashed];
+"Dashboard" -> "NetworkObserver" [arrowhead=empty, style=dashed];
+"TrainingStatistics" -> "NetworkObserver" [arrowhead=empty, style=dashed];
+"NeuralNetwork" -> "NetworkObserver" [arrowhead=vee, dir=forward, taillabel="", headlabel="*", label=" notifie"];
+"NetworkObserver" -> "NetworkEvent" [style=dashed, arrowhead=vee, label=" utilise"];
+"NeuralNetwork" -> "NetworkState" [arrowtail=odiamond, dir=both, arrowhead=vee, label=" état courant"];
+"AbstractNetworkState" -> "NetworkState" [arrowhead=empty, style=dashed];
+"ConstructionState" -> "AbstractNetworkState" [arrowhead=empty];
+"TrainingState" -> "AbstractNetworkState" [arrowhead=empty];
+"TrainedState" -> "AbstractNetworkState" [arrowhead=empty];
+"NeuralNetwork" -> "Layer" [arrowtail=diamond, dir=both, arrowhead=vee, headlabel="1..*"];
+"AbstractLayer" -> "Layer" [arrowhead=empty, style=dashed];
+"InputLayer" -> "AbstractLayer" [arrowhead=empty];
+"HiddenLayer" -> "AbstractLayer" [arrowhead=empty];
+"OutputLayer" -> "AbstractLayer" [arrowhead=empty];
+"LayerDecorator" -> "Layer" [arrowhead=empty, style=dashed];
+"LayerDecorator" -> "Layer" [arrowtail=odiamond, dir=both, arrowhead=vee, label=" wrapped", constraint=false];
+"DropoutDecorator" -> "LayerDecorator" [arrowhead=empty];
+"ClippingDecorator" -> "LayerDecorator" [arrowhead=empty];
+"StatisticsDecorator" -> "LayerDecorator" [arrowhead=empty];
+"AbstractLayer" -> "Neuron" [arrowtail=diamond, dir=both, arrowhead=vee, headlabel="1..*"];
+"Neuron" -> "Connection" [arrowhead=vee, headlabel="* in/out"];
+"Connection" -> "Neuron" [arrowhead=vee, label=" source / destination", constraint=false];
+"Neuron" -> "ActivationFunction" [arrowtail=odiamond, dir=both, arrowhead=vee, label=" strategy"];
+"Sigmoid" -> "ActivationFunction" [arrowhead=empty, style=dashed];
+"Identity" -> "ActivationFunction" [arrowhead=empty, style=dashed];
+"SoftMax" -> "ActivationFunction" [arrowhead=empty, style=dashed];
+"ReLU" -> "ActivationFunction" [arrowhead=empty, style=dashed];
+"Tanh" -> "ActivationFunction" [arrowhead=empty, style=dashed];
+"LegacyActivationAdapter" -> "ActivationFunction" [arrowhead=empty, style=dashed];
+"LegacyActivationAdapter" -> "OldActivationFunction" [arrowhead=vee, label=" adaptee"];
+"OldStepFunction" -> "OldActivationFunction" [arrowhead=empty, style=dashed];
+"ActivationFunctionFactory" -> "ActivationFunction" [style=dashed, arrowhead=vee, label=" crée"];
+"NeuralNetworkBuilder" -> "NeuralNetwork" [style=dashed, arrowhead=vee, label=" construit"];
+"NeuralNetworkBuilder" -> "ActivationFunctionFactory" [style=dashed, arrowhead=vee];
+"NeuralNetwork" -> "NetworkMemento" [style=dashed, arrowhead=vee, label=" crée / restaure"];
+"NeuralNetwork" -> "ModelCheckpoint" [arrowhead=vee];
+"ModelCheckpoint" -> "NetworkMemento" [arrowtail=odiamond, dir=both, arrowhead=vee, headlabel="*"];
+"SecurityAspect" -> "Secured" [style=dashed, arrowhead=vee, label=" intercepte"];
+"SecurityAspect" -> "SecurityContext" [style=dashed, arrowhead=vee];
+"LoggingAspect" -> "NeuralNetwork" [style=dotted, arrowhead=vee, label=" tisse (toutes les méthodes)"];
+"SecurityAspect" -> "NeuralNetwork" [style=dotted, arrowhead=vee, label=" tisse @Secured"];
+}
